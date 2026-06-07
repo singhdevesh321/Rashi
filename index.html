@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Rashi ✨ - A Little Stress Break</title>
+    <title>For Rashi ✨ - A Little Love Note</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
@@ -18,229 +18,270 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
-            position: relative;
+            padding: 20px;
+            overflow-x: hidden;
         }
-
-        .bubbles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: 0;
-        }
-
-        .bubble {
-            position: absolute;
-            bottom: -100px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 15s infinite;
-        }
-
-        .bubble:nth-child(1) { width: 40px; height: 40px; left: 10%; animation-delay: 0s; }
-        .bubble:nth-child(2) { width: 60px; height: 60px; left: 20%; animation-delay: 2s; }
-        .bubble:nth-child(3) { width: 35px; height: 35px; left: 35%; animation-delay: 4s; }
-        .bubble:nth-child(4) { width: 50px; height: 50px; left: 50%; animation-delay: 1s; }
-        .bubble:nth-child(5) { width: 45px; height: 45px; left: 65%; animation-delay: 3s; }
-        .bubble:nth-child(6) { width: 70px; height: 70px; left: 80%; animation-delay: 5s; }
-        .bubble:nth-child(7) { width: 30px; height: 30px; left: 90%; animation-delay: 2.5s; }
-
-        @keyframes float {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
-            100% { transform: translateY(-1000px) rotate(360deg); opacity: 0; }
-        }
-
+        
         .container {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 50px 40px;
+            background: white;
             border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
-            width: 90%;
             text-align: center;
             position: relative;
-            z-index: 1;
-            animation: fadeIn 1s ease-out;
+            animation: fadeInUp 1s ease;
         }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-
+        
         .heart-icon {
             font-size: 80px;
             color: #ff6b6b;
-            animation: heartbeat 1.5s infinite;
             margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
         }
-
+        
         @keyframes heartbeat {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
+            50% { transform: scale(1.1); }
         }
-
-        h1 {
-            color: #667eea;
+        
+        .title {
             font-size: 32px;
+            color: #667eea;
             margin-bottom: 15px;
-            font-weight: 700;
+            font-weight: bold;
         }
-
+        
         .subtitle {
+            font-size: 18px;
             color: #888;
-            font-size: 16px;
             margin-bottom: 30px;
         }
-
-        .input-group { margin-bottom: 25px; }
-
+        
+        .input-group {
+            margin: 30px 0;
+        }
+        
         input[type="text"] {
             width: 100%;
-            padding: 15px 20px;
+            padding: 18px 25px;
             font-size: 18px;
-            border: 2px solid #667eea;
+            border: 2px solid #e0e0e0;
             border-radius: 15px;
             outline: none;
             transition: all 0.3s ease;
-            background: white;
+            background: #fafafa;
         }
-
+        
         input[type="text"]:focus {
-            border-color: #764ba2;
-            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
         }
-
+        
         button {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 15px 40px;
-            font-size: 18px;
+            padding: 18px 50px;
+            font-size: 20px;
             border: none;
             border-radius: 15px;
             cursor: pointer;
             transition: all 0.3s ease;
-            font-weight: 600;
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
         }
-
+        
         button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
         }
-
-        .message-section {
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .message-container {
             display: none;
-            animation: slideIn 0.8s ease-out;
+            animation: fadeIn 0.8s ease;
         }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-
-        .message-section h2 {
+        
+        .rashi-name {
+            font-size: 42px;
             color: #ff6b6b;
-            font-size: 36px;
-            margin-bottom: 25px;
-            font-weight: 700;
-        }
-
-        .message {
-            color: #333;
-            font-size: 18px;
-            line-height: 1.8;
-            margin-bottom: 30px;
-            text-align: left;
-            background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
-            padding: 25px;
-            border-radius: 20px;
-            border-left: 5px solid #ff6b6b;
-        }
-
-        .message p { margin-bottom: 15px; }
-
-        .stars {
-            font-size: 40px;
-            color: #ffd700;
             margin: 20px 0;
-            animation: sparkle 2s infinite;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
         }
-
-        @keyframes sparkle {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.7; transform: scale(1.1); }
-        }
-
-        .encouragement {
-            color: #667eea;
+        
+        .message {
             font-size: 20px;
-            font-weight: 600;
-            margin-top: 20px;
-            padding: 15px;
-            background: linear-gradient(135deg, #e8f4f8 0%, #f0f4ff 100%);
-            border-radius: 15px;
+            color: #444;
+            margin: 25px 0;
+            line-height: 1.8;
+            font-style: italic;
         }
-
-        .hidden { display: none; }
+        
+        .quotes {
+            font-size: 22px;
+            color: #667eea;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .stars {
+            font-size: 30px;
+            color: #f093fb;
+            margin: 15px 0;
+        }
+        
+        .flowers {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 107, 107, 0.6);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+                border-radius: 25px;
+            }
+            
+            .title {
+                font-size: 28px;
+            }
+            
+            .rashi-name {
+                font-size: 36px;
+            }
+            
+            .message {
+                font-size: 18px;
+            }
+            
+            .heart-icon {
+                font-size: 60px;
+            }
+            
+            input[type="text"] {
+                padding: 15px 20px;
+                font-size: 16px;
+            }
+            
+            button {
+                padding: 15px 40px;
+                font-size: 18px;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="bubbles">
-        <div class="bubble"></div>
-        <div class="bubble"></div>
-        <div class="bubble"></div>
-        <div class="bubble"></div>
-        <div class="bubble"></div>
-        <div class="bubble"></div>
-        <div class="bubble"></div>
-    </div>
-
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
     <div class="container">
-        <div class="heart-icon">💝</div>
-
-        <div id="inputSection">
-            <h1>Hello There! ✨</h1>
-            <p class="subtitle">I've made something special just for you...</p>
-            <p style="color: #666; margin-bottom: 20px;">Please enter your name to reveal your surprise:</p>
+        <div class="input-section" id="inputSection">
+            <div class="heart-icon">💝</div>
+            <div class="title">Hello Beautiful! ✨</div>
+            <div class="subtitle">Enter your name to receive a special message</div>
+            
             <div class="input-group">
-                <input type="text" id="nameInput" placeholder="Enter your name..." autocomplete="off">
+                <input type="text" id="nameInput" placeholder="Your Name..." autocomplete="off">
             </div>
-            <button onclick="showMessage()">Reveal My Message 🎁</button>
+            
+            <button onclick="showMessage()">Open My Message 💌</button>
         </div>
-
-        <div class="message-section" id="messageSection">
-            <h2>Hey Rashi! 💕</h2>
-            <div class="stars">⭐ ✨ ⭐</div>
+        
+        <div class="message-container" id="messageContainer">
+            <div class="heart-icon">🌸</div>
+            <div class="stars">⭐ ⭐ ⭐</div>
+            <div class="rashi-name" id="displayName"></div>
+            <div class="quotes">"You are stronger than you know"</div>
+            
             <div class="message">
-                <p>🌸 <strong>Dear Rashi,</strong></p>
-                
-                <p>I know office can feel overwhelming sometimes, and stress can pile up. But I want you to remember something important:</p>
-                
-                <p>✨ <strong>You are incredibly capable and strong.</strong> Every challenge you face is just making you better, not breaking you.</p>
-                
-                <p>🌟 <strong>Your worth isn't defined by your work.</strong> You're amazing because of who YOU are - kind, talented, and beautiful inside and out.</p>
-                
-                <p>💪 <strong>Take a deep breath right now.</strong> In... and out... That stress? It's temporary. You've handled everything before, and you'll handle this too.</p>
-                
-                <p>🎈 <strong>Remember to smile today.</strong> Even a small one. You deserve happiness, peace, and all the good things in life.</p>
-                
-                <p>❤️ <strong>Someone out there (me!) thinks you're wonderful</strong> and believes in you more than you know.</p>
-                
-                <p>Take care of yourself, Rashi. You're doing great, even when it doesn't feel like it. 💝</p>
+                Dear Rashi, 💕<br><br>
+                I know office can feel overwhelming sometimes, but remember this: <br><br>
+                ✨ You are incredibly talented and capable<br>
+                ✨ Every challenge you face makes you stronger<br>
+                ✨ Your hard work matters and is seen<br>
+                ✨ Take a deep breath - you've got this!<br><br>
+                Don't let stress steal your joy. You deserve to be happy, proud, and peaceful. <br><br>
+                💪 You're doing amazing, even when it doesn't feel like it<br>
+                🌟 Tomorrow is a fresh start<br>
+                ❤️ Someone out there believes in you (me!)<br><br>
+                Take care of yourself. You're worth it! 🌺
             </div>
             
-            <div class="encouragement">
-                🌈 You've got this, Rashi! One day at a time! 🌈
-            </div>
-            
-            <div class="stars">⭐ ✨ ⭐</div>
-            <button onclick="restart()">Read Again 🔄</button>
+            <div class="flowers">🌸 🦋 🌺</div>
+            <div class="quotes">"Believe in yourself like I believe in you"</div>
+            <div class="stars">⭐ ⭐ ⭐</div>
+            <div class="heart-icon">💝</div>
         </div>
     </div>
-
+    
     <script>
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = ['💕', '💖', '💝', '💗', '💘'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.animationDuration = (5 + Math.random() * 3) + 's';
+                container.appendChild(heart);
+            }
+        }
+        
+        createFloatingHearts();
+        
         function showMessage() {
             const nameInput = document.getElementById('nameInput').value.trim();
             
@@ -249,21 +290,29 @@
                 return;
             }
             
-            if (nameInput.toLowerCase() === 'rashi') {
-                document.getElementById('inputSection').classList.add('hidden');
-                document.getElementById('messageSection').style.display = 'block';
-            } else {
-                alert('Hmm, this message is special for Rashi only! Please enter "Rashi" 💝');
-                document.getElementById('nameInput').value = '';
+            const displayName = document.getElementById('displayName');
+            displayName.textContent = nameInput;
+            
+            document.getElementById('inputSection').style.display = 'none';
+            document.getElementById('messageContainer').style.display = 'block';
+            
+            createCelebrationHearts();
+        }
+        
+        function createCelebrationHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = '💕';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.fontSize = '30px';
+                    heart.style.animationDuration = '3s';
+                    document.getElementById('floatingHearts').appendChild(heart);
+                }, i * 100);
             }
         }
-
-        function restart() {
-            document.getElementById('messageSection').style.display = 'none';
-            document.getElementById('inputSection').classList.remove('hidden');
-            document.getElementById('nameInput').value = '';
-        }
-
+        
         document.getElementById('nameInput').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 showMessage();
